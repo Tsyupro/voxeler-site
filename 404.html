@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>404 — Voxel Launcher</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c4b5fd' d='M32 3.5 60.5 19.75 32 36 3.5 19.75Z'/%3E%3Cpath fill='%238b5cf6' d='M3.5 19.75 32 36v24.5L3.5 44.25Z'/%3E%3Cpath fill='%236d28d9' d='M60.5 19.75 32 36v24.5l28.5-16.25Z'/%3E%3C/svg%3E">
+  <style>
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 24px;
+      place-items: center;
+      overflow-x: hidden;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(900px 560px at 82% -10%, rgba(139, 92, 246, .22), transparent 64%),
+        radial-gradient(700px 480px at 8% 108%, rgba(56, 189, 248, .08), transparent 62%);
+      color: #f4f4f5;
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(186, 230, 253, .034) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(186, 230, 253, .034) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .error-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      padding: clamp(28px, 6vw, 48px);
+      border: 1px solid rgba(186, 230, 253, .12);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(19, 30, 54, .62), rgba(13, 21, 38, .56));
+      box-shadow: 0 40px 100px -60px rgba(0, 0, 0, .9);
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      filter: drop-shadow(0 0 14px rgba(139, 92, 246, .45));
+    }
+
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.02;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      text-align: left;
+    }
+
+    .brand-text strong { font-size: .95rem; font-weight: 750; letter-spacing: -.02em; }
+    .brand-text span { font-size: .68rem; color: #7c8291; letter-spacing: .04em; }
+
+    .error-code {
+      display: block;
+      margin-bottom: 16px;
+      color: transparent;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(4rem, 12vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.06em;
+      -webkit-text-stroke: 1px rgba(167, 139, 250, .6);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 750;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      max-width: 420px;
+      margin: 0 auto 24px;
+      color: #969aa7;
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: .88rem;
+      font-weight: 650;
+      line-height: 1;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(180deg, #9566f8, #7c3aed 62%, #6d28d9);
+      border-color: rgba(196, 181, 253, .3);
+      box-shadow: 0 14px 32px -14px rgba(124, 58, 237, .95), 0 1px 0 rgba(255, 255, 255, .22) inset;
+    }
+
+    .btn-primary:hover { background: linear-gradient(180deg, #a883fa, #8552ee 62%, #7735e6); }
+
+    .btn-secondary {
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, .045);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); }
+
+    a:focus-visible {
+      outline: 2px solid #a78bfa;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="error-card">
+    <a class="brand" href="/voxeler-site/" aria-label="Voxel Launcher — на головну">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M32 3.5 60.5 19.75 32 36 3.5 19.75Z" fill="#c4b5fd"/>
+          <path d="M3.5 19.75 32 36v24.5L3.5 44.25Z" fill="#8b5cf6"/>
+          <path d="M60.5 19.75 32 36v24.5l28.5-16.25Z" fill="#6d28d9"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>Voxel</strong><span>Launcher</span></span>
+    </a>
+    <span class="error-code">404</span>
+    <h1>Ця сторінка загубилась у блоках</h1>
+    <p>Можливо, посилання застаріле. Повернися на головну — там лаунчер, можливості та завантаження.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="/voxeler-site/">На головну</a>
+      <a class="btn btn-secondary" href="https://github.com/Flareghn/voxeler-launcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </main>
+</body>
+</html>

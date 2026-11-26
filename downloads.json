@@ -1,0 +1,19 @@
+{
+  "_note": "Заповни url, size і sha256 після публікації файлів у GitHub Releases. Порожній url відкриває сторінку релізів; size і sha256 приховуються, поки не задані.",
+  "version": "1.2.0",
+  "releaseDate": "19.11.2026",
+  "releaseUrl": "https://github.com/Flareghn/voxeler-launcher/releases/latest",
+  "repositoryUrl": "https://github.com/Flareghn/voxeler-launcher",
+  "installer": {
+    "label": "Інсталятор",
+    "url": "",
+    "size": "",
+    "sha256": ""
+  },
+  "portable": {
+    "label": "Portable",
+    "url": "",
+    "size": "",
+    "sha256": ""
+  }
+}
