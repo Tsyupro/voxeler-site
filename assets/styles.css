@@ -121,6 +121,8 @@ code {
 
 [hidden] { display: none !important; }
 
+html.i18n-pending body { opacity: 0; }
+
 ::selection {
   background: rgba(139, 92, 246, .4);
   color: #fff;
@@ -422,6 +424,47 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: none;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .035);
+  flex: none;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 31px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #a1a1aa;
+  font-family: var(--font);
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.lang-btn:hover { color: #fff; }
+
+.lang-btn[aria-pressed="true"] {
+  color: #fff;
+  background: rgba(139, 92, 246, .24);
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, .35) inset;
 }
 
 .menu-toggle {
@@ -466,6 +509,31 @@ h2 {
   color: #d4d4d8;
   font-size: .95rem;
   font-weight: 550;
+}
+
+.mobile-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px 6px;
+}
+
+.mobile-lang-label {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 550;
+}
+
+.lang-switch--mobile {
+  padding: 4px;
+}
+
+.lang-switch--mobile .lang-btn {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  font-size: .78rem;
 }
 
 .mobile-nav .btn { margin-top: 14px; }
@@ -2165,6 +2233,9 @@ h2 {
 
 @media (max-width: 440px) {
   .container { padding: 0 18px; }
+  .header-inner { gap: 10px; }
+  .header-actions { gap: 6px; }
+  .header-actions .lang-btn { min-width: 27px; height: 28px; padding: 0 6px; font-size: .68rem; }
   .hero h1 { font-size: 2.35rem; }
   .lead { font-size: .95rem; }
   .hero-points li { font-size: .72rem; }

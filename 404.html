@@ -8,12 +8,28 @@
   <meta name="robots" content="noindex">
   <title>404 — Voxel Launcher</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c4b5fd' d='M32 3.5 60.5 19.75 32 36 3.5 19.75Z'/%3E%3Cpath fill='%238b5cf6' d='M3.5 19.75 32 36v24.5L3.5 44.25Z'/%3E%3Cpath fill='%236d28d9' d='M60.5 19.75 32 36v24.5l28.5-16.25Z'/%3E%3C/svg%3E">
+  <script>
+    (() => {
+      try {
+        const s = localStorage.getItem("voxel_lang");
+        const r = s || (navigator.languages && navigator.languages[0]) || navigator.language || "uk";
+        const l = String(r).toLowerCase().split(/[-_]/)[0];
+        if (l === "en" || l === "es") {
+          document.documentElement.lang = l;
+          document.documentElement.classList.add("i18n-pending");
+          window.setTimeout(() => document.documentElement.classList.remove("i18n-pending"), 800);
+        }
+      } catch {}
+    })();
+  </script>
+  <script src="/assets/i18n.js" defer></script>
   <style>
     *,
     *::before,
     *::after { box-sizing: border-box; }
 
     html { -webkit-text-size-adjust: 100%; }
+    html.i18n-pending body { opacity: 0; }
 
     body {
       display: grid;
@@ -165,9 +181,9 @@
     }
   </style>
 </head>
-<body>
+<body data-page="404">
   <main class="error-card">
-    <a class="brand" href="/voxeler-site/" aria-label="Voxel Launcher — на головну">
+    <a class="brand" href="/" aria-label="Voxel Launcher — на головну" data-i18n-aria="err404.brandAria">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
           <path d="M32 3.5 60.5 19.75 32 36 3.5 19.75Z" fill="#c4b5fd"/>
@@ -178,10 +194,10 @@
       <span class="brand-text"><strong>Voxel</strong><span>Launcher</span></span>
     </a>
     <span class="error-code">404</span>
-    <h1>Ця сторінка загубилась у блоках</h1>
-    <p>Можливо, посилання застаріле. Повернися на головну — там лаунчер, можливості та завантаження.</p>
+    <h1 data-i18n="err404.heading">Ця сторінка загубилась у блоках</h1>
+    <p data-i18n="err404.desc">Можливо, посилання застаріле. Повернися на головну — там лаунчер, можливості та завантаження.</p>
     <div class="error-actions">
-      <a class="btn btn-primary" href="/voxeler-site/">На головну</a>
+      <a class="btn btn-primary" href="/" data-i18n="err404.homeBtn">На головну</a>
       <a class="btn btn-secondary" href="https://github.com/Flareghn/voxeler-launcher" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </main>

@@ -30,6 +30,21 @@
   <link rel="apple-touch-icon" href="assets/img/icon-256.png">
   <link rel="preload" href="assets/styles.css" as="style">
   <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (() => {
+      try {
+        const s = localStorage.getItem("voxel_lang");
+        const r = s || (navigator.languages && navigator.languages[0]) || navigator.language || "uk";
+        const l = String(r).toLowerCase().split(/[-_]/)[0];
+        if (l === "en" || l === "es") {
+          document.documentElement.lang = l;
+          document.documentElement.classList.add("i18n-pending");
+          window.setTimeout(() => document.documentElement.classList.remove("i18n-pending"), 800);
+        }
+      } catch {}
+    })();
+  </script>
+  <script src="assets/i18n.js" defer></script>
   <script src="assets/main.js" defer></script>
 
   <script type="application/ld+json">
@@ -54,12 +69,12 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <a class="skip-link" href="#main" data-i18n="common.skipLink">Перейти до вмісту</a>
   <div class="page-aura" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Voxel Launcher — на початок">
+      <a class="brand" href="#top" aria-label="Voxel Launcher — на початок" data-i18n-aria="common.brandHomeAria">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none">
             <path d="M32 3.5 60.5 19.75 32 36 3.5 19.75Z" fill="#c4b5fd"/>
@@ -70,20 +85,25 @@
         <span class="brand-text"><strong>Voxel</strong><span>Launcher</span></span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Основна навігація">
-        <a href="#features" data-nav="features">Можливості</a>
-        <a href="#interface" data-nav="interface">Інтерфейс</a>
-        <a href="#download" data-nav="download">Завантаження</a>
-        <a href="#faq" data-nav="faq">FAQ</a>
+      <nav class="desktop-nav" aria-label="Основна навігація" data-i18n-aria="common.navAria">
+        <a href="#features" data-nav="features" data-i18n="nav.features">Можливості</a>
+        <a href="#interface" data-nav="interface" data-i18n="nav.interface">Інтерфейс</a>
+        <a href="#download" data-nav="download" data-i18n="nav.download">Завантаження</a>
+        <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <a class="icon-btn" href="https://github.com/Flareghn/voxeler-launcher" target="_blank" rel="noopener noreferrer" aria-label="Voxel Launcher на GitHub" title="GitHub">
+        <a class="icon-btn" href="https://github.com/Flareghn/voxeler-launcher" target="_blank" rel="noopener noreferrer" aria-label="Voxel Launcher на GitHub" data-i18n-aria="common.githubAria" title="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2.18c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
         </a>
+        <div class="lang-switch" role="group" aria-label="Вибір мови" data-i18n-aria="common.langSwitchAria">
+          <button class="lang-btn" type="button" data-lang-btn="uk" aria-pressed="true" title="Українська">UK</button>
+          <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false" title="English">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="es" aria-pressed="false" title="Español">ES</button>
+        </div>
         <a class="btn btn-primary btn-sm header-cta" href="#download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-          Завантажити
+          <span data-i18n="common.download">Завантажити</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Відкрити меню">
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -93,12 +113,20 @@
     </div>
 
     <div class="mobile-nav" id="mobile-nav" hidden>
-      <nav aria-label="Мобільна навігація">
-        <a href="#features">Можливості</a>
-        <a href="#interface">Інтерфейс</a>
-        <a href="#download">Завантаження</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-primary btn-block" href="#download">Завантажити для Windows</a>
+      <nav aria-label="Мобільна навігація" data-i18n-aria="common.mobileNavAria">
+        <a href="#features" data-i18n="nav.features">Можливості</a>
+        <a href="#interface" data-i18n="nav.interface">Інтерфейс</a>
+        <a href="#download" data-i18n="nav.download">Завантаження</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <div class="mobile-lang-row">
+          <span class="mobile-lang-label" data-i18n="common.langLabel">Мова</span>
+          <div class="lang-switch lang-switch--mobile" role="group" aria-label="Вибір мови" data-i18n-aria="common.langSwitchAria">
+            <button class="lang-btn" type="button" data-lang-btn="uk" aria-pressed="true" title="Українська">UK</button>
+            <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false" title="English">EN</button>
+            <button class="lang-btn" type="button" data-lang-btn="es" aria-pressed="false" title="Español">ES</button>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-block" href="#download" data-i18n="common.downloadWin">Завантажити для Windows</a>
       </nav>
     </div>
   </header>
@@ -109,35 +137,35 @@
         <div class="hero-copy">
           <span class="badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            Безкоштовний лаунчер
+            <span data-i18n="hero.badgeLeft">Безкоштовний лаунчер</span>
             <span class="badge-sep" aria-hidden="true"></span>
             Windows 10/11
           </span>
-          <h1 id="hero-title">Minecraft,<br>який <span class="grad">просто працює</span>.</h1>
-          <p class="lead">Voxel Launcher сам докачає версію, Java та бібліотеки. Ти створюєш інстанцію, додаєш моди й натискаєш «Грати».</p>
+          <h1 id="hero-title" data-i18n-html="hero.titleHtml">Minecraft,<br>який <span class="grad">просто працює</span>.</h1>
+          <p class="lead" data-i18n="hero.lead">Voxel Launcher сам докачає версію, Java та бібліотеки. Ти створюєш інстанцію, додаєш моди й натискаєш «Грати».</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#download">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-              Завантажити для Windows
+              <span data-i18n="hero.ctaPrimary">Завантажити для Windows</span>
             </a>
             <a class="btn btn-secondary btn-lg" href="#interface">
-              Подивитися інтерфейс
+              <span data-i18n="hero.ctaSecondary">Подивитися інтерфейс</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
           <ul class="hero-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Офлайн-акаунти</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg><span data-i18n="hero.point1">Офлайн-акаунти</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Vanilla · Fabric · Forge</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Оновлення в лаунчері</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg><span data-i18n="hero.point3">Оновлення в лаунчері</span></li>
           </ul>
-          <p class="hero-note"><span data-version>v1.2.0</span> · <span data-size-note>Інсталятор і portable</span> · без реклами</p>
+          <p class="hero-note"><span data-version>v1.2.0</span> · <span data-size-note data-i18n="hero.sizeNoteFallback">Інсталятор і portable</span> · <span data-i18n="hero.noAds">без реклами</span></p>
         </div>
 
         <div class="hero-visual">
           <div class="hero-glow" aria-hidden="true"></div>
           <img class="hero-cluster" src="assets/img/voxel-cluster.svg" alt="" aria-hidden="true" fetchpriority="high">
 
-          <div class="app-window hero-window" role="img" aria-label="Стилізований мокап головного вікна Voxel Launcher з інстанціями та кнопкою запуску гри">
+          <div class="app-window hero-window" role="img" aria-label="Стилізований мокап головного вікна Voxel Launcher з інстанціями та кнопкою запуску гри" data-i18n-aria="hero.mockupAria">
             <div class="win-bar">
               <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="win-title">Voxel Launcher</span>
@@ -153,33 +181,33 @@
                   </svg>
                   <span>Voxel</span>
                 </div>
-                <div class="app-online"><i aria-hidden="true"></i>Гра готова</div>
+                <div class="app-online"><i aria-hidden="true"></i><span data-i18n="hero.winOnline">Гра готова</span></div>
                 <div class="app-nav" aria-hidden="true">
-                  <span class="is-active">Головна</span>
-                  <span>Інстанції</span>
-                  <span>Мод-стор</span>
-                  <span>Сервери</span>
-                  <span>Галерея</span>
-                  <span>Скіни</span>
-                  <span>Налаштування</span>
+                  <span class="is-active" data-i18n="hero.winNavHome">Головна</span>
+                  <span data-i18n="hero.winNavInstances">Інстанції</span>
+                  <span data-i18n="hero.winNavStore">Мод-стор</span>
+                  <span data-i18n="hero.winNavServers">Сервери</span>
+                  <span data-i18n="hero.winNavGallery">Галерея</span>
+                  <span data-i18n="hero.winNavSkins">Скіни</span>
+                  <span data-i18n="hero.winNavSettings">Налаштування</span>
                 </div>
-                <div class="app-side-foot" aria-hidden="true">Тека гри</div>
+                <div class="app-side-foot" aria-hidden="true" data-i18n="hero.winGameFolder">Тека гри</div>
               </aside>
               <div class="app-main">
-                <div class="app-top"><span>Привіт, Steve</span><span class="app-pill" data-version>v1.2.0</span></div>
+                <div class="app-top"><span data-i18n="hero.winGreeting">Привіт, Steve</span><span class="app-pill" data-version>v1.2.0</span></div>
                 <div class="app-hero">
                   <div class="app-hero-copy">
                     <span class="app-kicker">Fabric · Minecraft 1.21.1</span>
                     <strong>Skybound</strong>
-                    <span class="app-sub">47 модів увімкнено</span>
+                    <span class="app-sub" data-i18n="hero.winModsEnabled">47 модів увімкнено</span>
                     <span class="app-play">
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
-                      Грати
+                      <span data-i18n="hero.winPlay">Грати</span>
                     </span>
                   </div>
                   <img src="assets/img/voxel-cluster.svg" alt="" aria-hidden="true">
                 </div>
-                <div class="app-label" aria-hidden="true">Швидкий запуск</div>
+                <div class="app-label" aria-hidden="true" data-i18n="hero.winQuickLaunch">Швидкий запуск</div>
                 <div class="app-cards" aria-hidden="true">
                   <div class="app-card is-active"><span>Skybound</span><em>1.21.1 · Fabric</em></div>
                   <div class="app-card"><span>Create</span><em>1.20.1 · Forge</em></div>
@@ -188,7 +216,7 @@
                 </div>
                 <div class="app-launchbar" aria-hidden="true">
                   <span class="app-version">Skybound <em>1.21.1 · Fabric</em></span>
-                  <span class="app-launch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Грати</span>
+                  <span class="app-launch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span data-i18n="hero.winPlay">Грати</span></span>
                 </div>
               </div>
             </div>
@@ -196,21 +224,21 @@
 
           <div class="floating-card floating-card--top" aria-hidden="true">
             <span class="floating-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span>
-            <span><strong>Готово до запуску</strong><em>Java та бібліотеки на місці</em></span>
+            <span><strong data-i18n="hero.floatTopTitle">Готово до запуску</strong><em data-i18n="hero.floatTopSub">Java та бібліотеки на місці</em></span>
           </div>
           <div class="floating-card floating-card--bottom" aria-hidden="true">
             <span class="floating-icon floating-icon--violet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </span>
-            <span><strong>Оновлення <span data-version>v1.2.0</span></strong><em>Завантажується в лаунчері</em></span>
+            <span><strong><span data-i18n="hero.floatBotPrefix">Оновлення</span> <span data-version>v1.2.0</span></strong><em data-i18n="hero.floatBotSub">Завантажується в лаунчері</em></span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="compat" aria-label="Підтримувані лоадери та джерела контенту">
+    <section class="compat" aria-label="Підтримувані лоадери та джерела контенту" data-i18n-aria="compat.aria">
       <div class="container compat-inner">
-        <span class="compat-label">Працює з</span>
+        <span class="compat-label" data-i18n="compat.label">Працює з</span>
         <ul>
           <li><i class="dot dot--lime" aria-hidden="true"></i>Vanilla</li>
           <li><i class="dot dot--violet" aria-hidden="true"></i>Fabric</li>
@@ -226,9 +254,9 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Все в одному</span>
-          <h2>Менше налаштувань.<br>Більше гри.</h2>
-          <p>Від першої інстанції до власного сервера — Voxel бере рутину на себе.</p>
+          <span class="eyebrow" data-i18n="features.eyebrow">Все в одному</span>
+          <h2 data-i18n-html="features.titleHtml">Менше налаштувань.<br>Більше гри.</h2>
+          <p data-i18n="features.subtitle">Від першої інстанції до власного сервера — Voxel бере рутину на себе.</p>
         </div>
 
         <div class="feature-grid">
@@ -236,64 +264,64 @@
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
             </span>
-            <h3>Інстанції під контролем</h3>
-            <p>Окремі <code>mods/</code>, <code>saves/</code> і <code>config/</code> для кожної збірки. Спільні бібліотеки, assets і Java не дублюються.</p>
+            <h3 data-i18n="features.f1Title">Інстанції під контролем</h3>
+            <p data-i18n-html="features.f1BodyHtml">Окремі <code>mods/</code>, <code>saves/</code> і <code>config/</code> для кожної збірки. Спільні бібліотеки, assets і Java не дублюються.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="m8 17 4 4 4-4"/><path d="M20 16.7A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 15.9"/></svg>
             </span>
-            <h3>Усе докачається саме</h3>
-            <p>Лаунчер перевіряє <code>version.json</code>, клієнтський jar, бібліотеки й assets. Чого бракує — тягне з Mojang, Fabric, Forge або Adoptium.</p>
+            <h3 data-i18n="features.f2Title">Усе докачається саме</h3>
+            <p data-i18n-html="features.f2BodyHtml">Лаунчер перевіряє <code>version.json</code>, клієнтський jar, бібліотеки й assets. Чого бракує — тягне з Mojang, Fabric, Forge або Adoptium.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             </span>
-            <h3>Моди з Modrinth і CurseForge</h3>
-            <p>Пошук, категорії, сторінки проєктів і рекурсивне встановлення залежностей. Ресурспаки й шейдери — там само.</p>
+            <h3 data-i18n="features.f3Title">Моди з Modrinth і CurseForge</h3>
+            <p data-i18n-html="features.f3BodyHtml">Пошук, категорії, сторінки проєктів і рекурсивне встановлення залежностей. Ресурспаки й шейдери — там само.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
             </span>
-            <h3>Свій сервер за один клік</h3>
-            <p>Paper, Purpur, Fabric або Forge: jar, <code>eula.txt</code>, <code>server.properties</code>, консоль, RAM/CPU і логи — у лаунчері.</p>
+            <h3 data-i18n="features.f4Title">Свій сервер за один клік</h3>
+            <p data-i18n-html="features.f4BodyHtml">Paper, Purpur, Fabric або Forge: jar, <code>eula.txt</code>, <code>server.properties</code>, консоль, RAM/CPU і логи — у лаунчері.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
-            <h3>Друзі, LAN і голос</h3>
-            <p>5-значний ID, статус онлайн, чат, голосове лобі та Host-a-World через UPnP — без сторонніх програм.</p>
+            <h3 data-i18n="features.f5Title">Друзі, LAN і голос</h3>
+            <p data-i18n-html="features.f5BodyHtml">5-значний ID, статус онлайн, чат, голосове лобі та Host-a-World через UPnP — без сторонніх програм.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
             </span>
-            <h3>Скіни та плащі</h3>
-            <p>3D-перегляд персонажа, зміна скіна й плаща та 2D-прев'ю — в одній вкладці «Скіни та акаунт».</p>
+            <h3 data-i18n="features.f6Title">Скіни та плащі</h3>
+            <p data-i18n-html="features.f6BodyHtml">3D-перегляд персонажа, зміна скіна й плаща та 2D-прев'ю — в одній вкладці «Скіни та акаунт».</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
-            <h3>Порядок у збірках</h3>
-            <p>Конфлікт-сканер модів, аналізатор крашів, бекапи світів, галерея скріншотів і експорт/імпорт <code>.mrpack</code>.</p>
+            <h3 data-i18n="features.f7Title">Порядок у збірках</h3>
+            <p data-i18n-html="features.f7BodyHtml">Конфлікт-сканер модів, аналізатор крашів, бекапи світів, галерея скріншотів і експорт/імпорт <code>.mrpack</code>.</p>
           </article>
 
           <article class="feature-card" data-reveal>
             <span class="feature-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
             </span>
-            <h3>Твій вигляд і оновлення</h3>
-            <p>Акценти, OLED, зимова тема, погодний фон і Discord Rich Presence. Оновлення — прямо з GitHub Releases.</p>
+            <h3 data-i18n="features.f8Title">Твій вигляд і оновлення</h3>
+            <p data-i18n-html="features.f8BodyHtml">Акценти, OLED, зимова тема, погодний фон і Discord Rich Presence. Оновлення — прямо з GitHub Releases.</p>
           </article>
         </div>
       </div>
@@ -303,81 +331,81 @@
       <div class="container">
         <div class="section-head section-head--split" data-reveal>
           <div>
-            <span class="eyebrow">Інтерфейс</span>
-            <h2>Усе під рукою</h2>
+            <span class="eyebrow" data-i18n="showcase.eyebrow">Інтерфейс</span>
+            <h2 data-i18n="showcase.title">Усе під рукою</h2>
           </div>
-          <p>Темна тема, зрозуміла навігація й жодного зайвого кліку. Перемикай вкладки, щоб подивитися основні екрани.</p>
+          <p data-i18n="showcase.subtitle">Темна тема, зрозуміла навігація й жодного зайвого кліку. Перемикай вкладки, щоб подивитися основні екрани.</p>
         </div>
 
         <div class="tabs" data-tabs>
-          <div class="tab-list" role="tablist" aria-label="Розділи інтерфейсу">
-            <button class="tab-btn is-active" type="button" role="tab" id="tab-instances" aria-controls="panel-instances" aria-selected="true" data-tab="instances">Інстанції</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1" data-tab="store">Мод-стор</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-servers" aria-controls="panel-servers" aria-selected="false" tabindex="-1" data-tab="servers">Сервери</button>
+          <div class="tab-list" role="tablist" aria-label="Розділи інтерфейсу" data-i18n-aria="showcase.tablistAria">
+            <button class="tab-btn is-active" type="button" role="tab" id="tab-instances" aria-controls="panel-instances" aria-selected="true" data-tab="instances" data-i18n="showcase.tabInstances">Інстанції</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1" data-tab="store" data-i18n="showcase.tabStore">Мод-стор</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-servers" aria-controls="panel-servers" aria-selected="false" tabindex="-1" data-tab="servers" data-i18n="showcase.tabServers">Сервери</button>
           </div>
 
           <div class="tab-panels">
             <div class="tab-panel" id="panel-instances" role="tabpanel" aria-labelledby="tab-instances" tabindex="0" data-panel="instances">
-              <div class="showcase-window" role="img" aria-label="Мокап екрана інстанцій: картки збірок Skybound, Create, Vanilla+, ATM10 та інших">
+              <div class="showcase-window" role="img" aria-label="Мокап екрана інстанцій: картки збірок Skybound, Create, Vanilla+, ATM10 та інших" data-i18n-aria="showcase.instancesAria">
                 <div class="show-top">
-                  <span class="show-title">Інстанції</span>
-                  <span class="show-search">Пошук інстанцій…</span>
-                  <span class="show-cta">+ Нова інстанція</span>
+                  <span class="show-title" data-i18n="showcase.tabInstances">Інстанції</span>
+                  <span class="show-search" data-i18n="showcase.instancesSearch">Пошук інстанцій…</span>
+                  <span class="show-cta" data-i18n="showcase.instancesNewBtn">+ Нова інстанція</span>
                 </div>
                 <div class="show-body">
                   <div class="instance-grid">
-                    <div class="instance-card is-active"><div class="instance-banner instance-banner--violet"><span class="loader-pill">Fabric</span></div><strong>Skybound</strong><em>Minecraft 1.21.1 · 47 модів</em><span class="instance-action">Грати</span></div>
-                    <div class="instance-card"><div class="instance-banner instance-banner--amber"><span class="loader-pill">Forge</span></div><strong>Create: Above</strong><em>Minecraft 1.20.1 · 112 модів</em><span class="instance-action">Грати</span></div>
-                    <div class="instance-card"><div class="instance-banner instance-banner--lime"><span class="loader-pill">Vanilla</span></div><strong>Vanilla+</strong><em>Minecraft 1.21.1 · 0 модів</em><span class="instance-action">Грати</span></div>
-                    <div class="instance-card"><div class="instance-banner instance-banner--cyan"><span class="loader-pill">NeoForge</span></div><strong>ATM10</strong><em>Minecraft 1.21.1 · 286 модів</em><span class="instance-action">Грати</span></div>
-                    <div class="instance-card"><div class="instance-banner instance-banner--pink"><span class="loader-pill">Fabric</span></div><strong>Better MC</strong><em>Minecraft 1.20.1 · 98 модів</em><span class="instance-action">Грати</span></div>
-                    <div class="instance-card instance-card--new"><span>+</span><strong>Створити інстанцію</strong><em>Обери версію та лоадер</em></div>
+                    <div class="instance-card is-active"><div class="instance-banner instance-banner--violet"><span class="loader-pill">Fabric</span></div><strong>Skybound</strong><em data-i18n="showcase.mods47">Minecraft 1.21.1 · 47 модів</em><span class="instance-action" data-i18n="hero.winPlay">Грати</span></div>
+                    <div class="instance-card"><div class="instance-banner instance-banner--amber"><span class="loader-pill">Forge</span></div><strong>Create: Above</strong><em data-i18n="showcase.mods112">Minecraft 1.20.1 · 112 модів</em><span class="instance-action" data-i18n="hero.winPlay">Грати</span></div>
+                    <div class="instance-card"><div class="instance-banner instance-banner--lime"><span class="loader-pill">Vanilla</span></div><strong>Vanilla+</strong><em data-i18n="showcase.mods0">Minecraft 1.21.1 · 0 модів</em><span class="instance-action" data-i18n="hero.winPlay">Грати</span></div>
+                    <div class="instance-card"><div class="instance-banner instance-banner--cyan"><span class="loader-pill">NeoForge</span></div><strong>ATM10</strong><em data-i18n="showcase.mods286">Minecraft 1.21.1 · 286 модів</em><span class="instance-action" data-i18n="hero.winPlay">Грати</span></div>
+                    <div class="instance-card"><div class="instance-banner instance-banner--pink"><span class="loader-pill">Fabric</span></div><strong>Better MC</strong><em data-i18n="showcase.mods98">Minecraft 1.20.1 · 98 модів</em><span class="instance-action" data-i18n="hero.winPlay">Грати</span></div>
+                    <div class="instance-card instance-card--new"><span>+</span><strong data-i18n="showcase.createInstanceTitle">Створити інстанцію</strong><em data-i18n="showcase.createInstanceDesc">Обери версію та лоадер</em></div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="tab-panel" id="panel-store" role="tabpanel" aria-labelledby="tab-store" tabindex="0" data-panel="store" hidden>
-              <div class="showcase-window" role="img" aria-label="Мокап мод-стору: пошук, категорії та картки модів з кнопкою встановлення">
+              <div class="showcase-window" role="img" aria-label="Мокап мод-стору: пошук, категорії та картки модів з кнопкою встановлення" data-i18n-aria="showcase.storeAria">
                 <div class="show-top">
-                  <span class="show-title">Мод-стор</span>
-                  <span class="show-search">Пошук модів, ресурспаків і шейдерів…</span>
-                  <span class="show-tabs"><i class="is-active">Моди</i><i>Ресурспаки</i><i>Шейдери</i></span>
+                  <span class="show-title" data-i18n="showcase.tabStore">Мод-стор</span>
+                  <span class="show-search" data-i18n="showcase.storeSearch">Пошук модів, ресурспаків і шейдерів…</span>
+                  <span class="show-tabs"><i class="is-active" data-i18n="showcase.storeTabMods">Моди</i><i data-i18n="showcase.storeTabResourcepacks">Ресурспаки</i><i data-i18n="showcase.storeTabShaders">Шейдери</i></span>
                 </div>
                 <div class="show-body">
-                  <div class="store-chips"><span class="is-active">Усі</span><span>Оптимізація</span><span>Технології</span><span>Пригоди</span><span>Декор</span><span>Магія</span></div>
+                  <div class="store-chips"><span class="is-active" data-i18n="showcase.chipAll">Усі</span><span data-i18n="showcase.chipOpt">Оптимізація</span><span data-i18n="showcase.chipTech">Технології</span><span data-i18n="showcase.chipAdv">Пригоди</span><span data-i18n="showcase.chipDecor">Декор</span><span data-i18n="showcase.chipMagic">Магія</span></div>
                   <div class="store-grid">
-                    <div class="mod-card"><div class="mod-icon mod-icon--violet">S</div><div class="mod-copy"><strong>Sodium</strong><em>jellysquid3 · 42.1M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--amber">C</div><div class="mod-copy"><strong>Create</strong><em>simibubi · 28.7M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--cyan">J</div><div class="mod-copy"><strong>JEI</strong><em>mezz · 31.4M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--pink">I</div><div class="mod-copy"><strong>Iris Shaders</strong><em>coderbot · 18.9M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--lime">F</div><div class="mod-copy"><strong>Fabric API</strong><em>modmuss50 · 56.2M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--orange">A</div><div class="mod-copy"><strong>AppleSkin</strong><em>squeek502 · 12.3M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--cyan">X</div><div class="mod-copy"><strong>Xaero's Minimap</strong><em>xaero96 · 21.8M завантажень</em></div><span class="mod-install">Встановити</span></div>
-                    <div class="mod-card"><div class="mod-icon mod-icon--violet">G</div><div class="mod-copy"><strong>GeckoLib</strong><em>Tslat · 19.4M завантажень</em></div><span class="mod-install">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--violet">S</div><div class="mod-copy"><strong>Sodium</strong><em data-i18n="showcase.dlSodium">jellysquid3 · 42.1M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--amber">C</div><div class="mod-copy"><strong>Create</strong><em data-i18n="showcase.dlCreate">simibubi · 28.7M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--cyan">J</div><div class="mod-copy"><strong>JEI</strong><em data-i18n="showcase.dlJei">mezz · 31.4M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--pink">I</div><div class="mod-copy"><strong>Iris Shaders</strong><em data-i18n="showcase.dlIris">coderbot · 18.9M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--lime">F</div><div class="mod-copy"><strong>Fabric API</strong><em data-i18n="showcase.dlFabricApi">modmuss50 · 56.2M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--orange">A</div><div class="mod-copy"><strong>AppleSkin</strong><em data-i18n="showcase.dlAppleSkin">squeek502 · 12.3M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--cyan">X</div><div class="mod-copy"><strong>Xaero's Minimap</strong><em data-i18n="showcase.dlXaero">xaero96 · 21.8M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
+                    <div class="mod-card"><div class="mod-icon mod-icon--violet">G</div><div class="mod-copy"><strong>GeckoLib</strong><em data-i18n="showcase.dlGecko">Tslat · 19.4M завантажень</em></div><span class="mod-install" data-i18n="showcase.installBtn">Встановити</span></div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="tab-panel" id="panel-servers" role="tabpanel" aria-labelledby="tab-servers" tabindex="0" data-panel="servers" hidden>
-              <div class="showcase-window" role="img" aria-label="Мокап екрана серверів: локальні сервери, статус, навантаження та консоль">
+              <div class="showcase-window" role="img" aria-label="Мокап екрана серверів: локальні сервери, статус, навантаження та консоль" data-i18n-aria="showcase.serversAria">
                 <div class="show-top">
-                  <span class="show-title">Локальні сервери</span>
-                  <span class="show-cta">+ Створити сервер</span>
+                  <span class="show-title" data-i18n="showcase.serversTitle">Локальні сервери</span>
+                  <span class="show-cta" data-i18n="showcase.serversNewBtn">+ Створити сервер</span>
                 </div>
                 <div class="show-body server-body">
                   <div class="server-list">
-                    <div class="server-row is-online"><span class="status-dot"></span><div><strong>Друзі · Paper</strong><em>Minecraft 1.21.1 · 4 ГБ · порт 25565</em></div><div class="server-stats"><span><b>12%</b> CPU</span><span><b>1.8 ГБ</b> RAM</span></div><span class="server-action">Зупинити</span></div>
-                    <div class="server-row"><span class="status-dot status-dot--off"></span><div><strong>Тест · Fabric</strong><em>Minecraft 1.20.1 · 2 ГБ · порт 25566</em></div><div class="server-stats"><span><b>—</b> CPU</span><span><b>—</b> RAM</span></div><span class="server-action server-action--play">Запустити</span></div>
-                    <div class="server-row is-online"><span class="status-dot"></span><div><strong>Творчий · Purpur</strong><em>Minecraft 1.21.1 · 2 ГБ · порт 25567</em></div><div class="server-stats"><span><b>7%</b> CPU</span><span><b>1.2 ГБ</b> RAM</span></div><span class="server-action">Зупинити</span></div>
+                    <div class="server-row is-online"><span class="status-dot"></span><div><strong data-i18n="showcase.srv1Name">Друзі · Paper</strong><em data-i18n="showcase.srv1Meta">Minecraft 1.21.1 · 4 ГБ · порт 25565</em></div><div class="server-stats"><span><b>12%</b> CPU</span><span><b data-i18n="showcase.srv1Ram">1.8 ГБ</b> RAM</span></div><span class="server-action" data-i18n="showcase.srvStop">Зупинити</span></div>
+                    <div class="server-row"><span class="status-dot status-dot--off"></span><div><strong data-i18n="showcase.srv2Name">Тест · Fabric</strong><em data-i18n="showcase.srv2Meta">Minecraft 1.20.1 · 2 ГБ · порт 25566</em></div><div class="server-stats"><span><b>—</b> CPU</span><span><b>—</b> RAM</span></div><span class="server-action server-action--play" data-i18n="showcase.srvStart">Запустити</span></div>
+                    <div class="server-row is-online"><span class="status-dot"></span><div><strong data-i18n="showcase.srv3Name">Творчий · Purpur</strong><em data-i18n="showcase.srv3Meta">Minecraft 1.21.1 · 2 ГБ · порт 25567</em></div><div class="server-stats"><span><b>7%</b> CPU</span><span><b data-i18n="showcase.srv3Ram">1.2 ГБ</b> RAM</span></div><span class="server-action" data-i18n="showcase.srvStop">Зупинити</span></div>
                     <div class="server-tip">
                       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l9 5.2v7.6L12 21l-9-5.2V8.2L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.4v5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/></svg>
-                      <div><strong>Друзі поруч?</strong><em>Поділись 5-значним ID або запусти гру в LAN — без білого IP.</em></div>
+                      <div><strong data-i18n="showcase.srvTipTitle">Друзі поруч?</strong><em data-i18n="showcase.srvTipDesc">Поділись 5-значним ID або запусти гру в LAN — без білого IP.</em></div>
                     </div>
                   </div>
                   <div class="console">
-                    <div class="console-head"><span>Консоль · Друзі</span><em>онлайн</em></div>
+                    <div class="console-head"><span data-i18n="showcase.consoleTitle">Консоль · Друзі</span><em data-i18n="showcase.consoleStatus">онлайн</em></div>
                     <pre><span class="log-time">[12:04:01]</span> <span class="log-info">[Server thread/INFO]</span>: Starting minecraft server version 1.21.1
 <span class="log-time">[12:04:03]</span> <span class="log-info">[Server thread/INFO]</span>: Preparing level "world"
 <span class="log-time">[12:04:05]</span> <span class="log-ok">[Server thread/INFO]</span>: Done (4.128s)! For help, type "help"
@@ -386,49 +414,49 @@
 <span class="log-time">[12:04:18]</span> <span class="log-info">[Server thread/INFO]</span>: &lt;Steve&gt; хто на сервері?
 <span class="log-time">[12:04:25]</span> <span class="log-info">[Server thread/INFO]</span>: &lt;Alex&gt; я тут
 <span class="log-time">[12:04:31]</span> <span class="log-info">[Server thread/INFO]</span>: Saving chunks for level 'world'</pre>
-                    <div class="console-input">/ <span>Введіть команду…</span></div>
+                    <div class="console-input">/ <span data-i18n="showcase.consoleInput">Введіть команду…</span></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <p class="mockup-note" data-reveal>Це стилізовані мокапи, а не скріншоти. Реальний інтерфейс може відрізнятися.</p>
+        <p class="mockup-note" data-reveal data-i18n="showcase.mockupNote">Це стилізовані мокапи, а не скріншоти. Реальний інтерфейс може відрізнятися.</p>
       </div>
     </section>
 
     <section class="section section--download" id="download">
       <div class="container">
         <div class="section-head section-head--center" data-reveal>
-          <span class="eyebrow">Завантаження</span>
-          <h2>Завантаж і грай</h2>
-          <p>Обидві версії містять однаковий лаунчер. Обери звичайне встановлення або portable без інсталяції.</p>
+          <span class="eyebrow" data-i18n="download.eyebrow">Завантаження</span>
+          <h2 data-i18n="download.title">Завантаж і грай</h2>
+          <p data-i18n="download.subtitle">Обидві версії містять однаковий лаунчер. Обери звичайне встановлення або portable без інсталяції.</p>
         </div>
 
         <div class="download-grid">
           <article class="download-card download-card--primary" data-reveal>
             <div class="download-head">
-              <span class="tag">Рекомендовано</span>
+              <span class="tag" data-i18n="download.recommended">Рекомендовано</span>
               <span class="download-version" data-version>v1.2.0</span>
             </div>
             <span class="download-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
             </span>
-            <h3>Інсталятор</h3>
-            <p>Звичайне встановлення для Windows. Ярлик у меню «Пуск», оновлення й видалення через систему.</p>
+            <h3 data-i18n="download.installerTitle">Інсталятор</h3>
+            <p data-i18n="download.installerDesc">Звичайне встановлення для Windows. Ярлик у меню «Пуск», оновлення й видалення через систему.</p>
             <a class="btn btn-primary btn-block" href="https://github.com/Flareghn/voxeler-launcher/releases/latest" data-file="installer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-              Завантажити інсталятор
+              <span data-i18n="download.installerBtn">Завантажити інсталятор</span>
             </a>
             <div class="download-meta">
               <span class="download-size" data-file-size="installer" hidden></span>
-              <span class="download-note" data-file-note="installer">Відкриється сторінка GitHub Releases</span>
+              <span class="download-note" data-file-note="installer" data-i18n="download.noteReleases">Відкриється сторінка GitHub Releases</span>
             </div>
             <details class="checksum" data-checksum="installer" hidden>
               <summary>SHA-256</summary>
               <div class="checksum-row">
                 <code data-file-sha="installer"></code>
-                <button class="copy-btn" type="button" data-copy="installer" aria-label="Скопіювати SHA-256 інсталятора" title="Скопіювати">
+                <button class="copy-btn" type="button" data-copy="installer" aria-label="Скопіювати SHA-256 інсталятора" data-i18n-aria="download.copyInstallerAria" title="Скопіювати" data-i18n-title="download.copyTitle">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
               </div>
@@ -437,27 +465,27 @@
 
           <article class="download-card" data-reveal>
             <div class="download-head">
-              <span class="tag tag--muted">Без встановлення</span>
+              <span class="tag tag--muted" data-i18n="download.noInstall">Без встановлення</span>
               <span class="download-version" data-version>v1.2.0</span>
             </div>
             <span class="download-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg>
             </span>
-            <h3>Portable</h3>
-            <p>Один <code>.exe</code>-файл. Запускай із будь-якої папки або флешки — без інсталяції та записів у реєстрі.</p>
+            <h3 data-i18n="download.portableTitle">Portable</h3>
+            <p data-i18n-html="download.portableDescHtml">Один <code>.exe</code>-файл. Запускай із будь-якої папки або флешки — без інсталяції та записів у реєстрі.</p>
             <a class="btn btn-secondary btn-block" href="https://github.com/Flareghn/voxeler-launcher/releases/latest" data-file="portable">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-              Завантажити portable
+              <span data-i18n="download.portableBtn">Завантажити portable</span>
             </a>
             <div class="download-meta">
               <span class="download-size" data-file-size="portable" hidden></span>
-              <span class="download-note" data-file-note="portable">Відкриється сторінка GitHub Releases</span>
+              <span class="download-note" data-file-note="portable" data-i18n="download.noteReleases">Відкриється сторінка GitHub Releases</span>
             </div>
             <details class="checksum" data-checksum="portable" hidden>
               <summary>SHA-256</summary>
               <div class="checksum-row">
                 <code data-file-sha="portable"></code>
-                <button class="copy-btn" type="button" data-copy="portable" aria-label="Скопіювати SHA-256 portable-версії" title="Скопіювати">
+                <button class="copy-btn" type="button" data-copy="portable" aria-label="Скопіювати SHA-256 portable-версії" data-i18n-aria="download.copyPortableAria" title="Скопіювати" data-i18n-title="download.copyTitle">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </button>
               </div>
@@ -467,25 +495,25 @@
 
         <div class="download-extras">
           <div class="info-card" data-reveal>
-            <h3>Системні вимоги</h3>
+            <h3 data-i18n="download.reqTitle">Системні вимоги</h3>
             <ul>
-              <li>Windows 10 або 11 (x64)</li>
+              <li data-i18n="download.req1">Windows 10 або 11 (x64)</li>
               <li>Microsoft Edge WebView2</li>
-              <li>4 ГБ RAM і більше — рекомендовано</li>
-              <li>Близько 1 ГБ на першу версію Minecraft</li>
-              <li>Інтернет для першого запуску та оновлень</li>
+              <li data-i18n="download.req3">4 ГБ RAM і більше — рекомендовано</li>
+              <li data-i18n="download.req4">Близько 1 ГБ на першу версію Minecraft</li>
+              <li data-i18n="download.req5">Інтернет для першого запуску та оновлень</li>
             </ul>
           </div>
           <div class="info-card info-card--warning" data-reveal>
             <h3>Windows SmartScreen</h3>
-            <p>Файли не підписані комерційним сертифікатом, тому Windows може показати попередження. Завантажуй лише з офіційного релізу та звіряй SHA-256.</p>
-            <p class="info-hint">У вікні попередження: <strong>Докладніше → Виконати все одно</strong>.</p>
+            <p data-i18n="download.smartScreenDesc">Файли не підписані комерційним сертифікатом, тому Windows може показати попередження. Завантажуй лише з офіційного релізу та звіряй SHA-256.</p>
+            <p class="info-hint" data-i18n-html="download.smartScreenHintHtml">У вікні попередження: <strong>Докладніше → Виконати все одно</strong>.</p>
           </div>
         </div>
 
         <div class="release-strip" data-reveal>
-          <span>Усі версії, контрольні суми та історія змін — на GitHub.</span>
-          <a href="https://github.com/Flareghn/voxeler-launcher/releases" target="_blank" rel="noopener noreferrer" data-release-link>Перейти до релізів <span aria-hidden="true">→</span></a>
+          <span data-i18n="download.releaseStripText">Усі версії, контрольні суми та історія змін — на GitHub.</span>
+          <a href="https://github.com/Flareghn/voxeler-launcher/releases" target="_blank" rel="noopener noreferrer" data-release-link data-i18n-html="download.releaseStripLinkHtml">Перейти до релізів <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -493,25 +521,25 @@
     <section class="section section--steps" aria-labelledby="steps-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Перший запуск</span>
-          <h2 id="steps-title">Три кроки до гри</h2>
-          <p>Без ручного пошуку Java, бібліотек і потрібної версії.</p>
+          <span class="eyebrow" data-i18n="steps.eyebrow">Перший запуск</span>
+          <h2 id="steps-title" data-i18n="steps.title">Три кроки до гри</h2>
+          <p data-i18n="steps.subtitle">Без ручного пошуку Java, бібліотек і потрібної версії.</p>
         </div>
         <ol class="steps">
           <li data-reveal>
             <span class="step-num">01</span>
-            <h3>Завантаж лаунчер</h3>
-            <p>Обери інсталятор або portable. Запусти файл: інсталятор встановиться, portable відкриється одразу.</p>
+            <h3 data-i18n="steps.s1Title">Завантаж лаунчер</h3>
+            <p data-i18n="steps.s1Desc">Обери інсталятор або portable. Запусти файл: інсталятор встановиться, portable відкриється одразу.</p>
           </li>
           <li data-reveal>
             <span class="step-num">02</span>
-            <h3>Створи інстанцію</h3>
-            <p>Вкажи назву, версію Minecraft і лоадер. Решту файлів Voxel докачає сам.</p>
+            <h3 data-i18n="steps.s2Title">Створи інстанцію</h3>
+            <p data-i18n="steps.s2Desc">Вкажи назву, версію Minecraft і лоадер. Решту файлів Voxel докачає сам.</p>
           </li>
           <li data-reveal>
             <span class="step-num">03</span>
-            <h3>Натисни «Грати»</h3>
-            <p>Додавай моди, ресурспаки й шейдери. Запускай гру та збирай друзів у LAN.</p>
+            <h3 data-i18n="steps.s3Title">Натисни «Грати»</h3>
+            <p data-i18n="steps.s3Desc">Додавай моди, ресурспаки й шейдери. Запускай гру та збирай друзів у LAN.</p>
           </li>
         </ol>
       </div>
@@ -520,42 +548,42 @@
     <section class="section" id="faq">
       <div class="container faq-layout">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">FAQ</span>
-          <h2>Часті питання</h2>
-          <p>Коротко про акаунти, Java, файли та оновлення.</p>
+          <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+          <h2 data-i18n="faq.title">Часті питання</h2>
+          <p data-i18n="faq.subtitle">Коротко про акаунти, Java, файли та оновлення.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
-            <summary>Чи Voxel Launcher безкоштовний?</summary>
-            <p>Так. Лаунчер безкоштовний, без реклами та платних функцій. Він не продає гру й не надає акаунтів — для запуску використовується офлайн-профіль.</p>
+            <summary data-i18n="faq.q1">Чи Voxel Launcher безкоштовний?</summary>
+            <p data-i18n-html="faq.a1Html">Так. Лаунчер безкоштовний, без реклами та платних функцій. Він не продає гру й не надає акаунтів — для запуску використовується офлайн-профіль.</p>
           </details>
           <details class="faq-item">
-            <summary>Чи потрібен акаунт Microsoft?</summary>
-            <p>Ні. Лаунчер працює з офлайн-акаунтами: достатньо ніка. Вхід через Microsoft не підтримується, тому сервери з обов'язковим онлайн-входом можуть бути недоступні.</p>
+            <summary data-i18n="faq.q2">Чи потрібен акаунт Microsoft?</summary>
+            <p data-i18n-html="faq.a2Html">Ні. Лаунчер працює з офлайн-акаунтами: достатньо ніка. Вхід через Microsoft не підтримується, тому сервери з обов'язковим онлайн-входом можуть бути недоступні.</p>
           </details>
           <details class="faq-item">
-            <summary>Чи треба встановлювати Java окремо?</summary>
-            <p>Ні. Voxel сам знаходить сумісну Java або завантажує Temurin JRE у теку лаунчера. Для старих версій Minecraft використовується Java 8, для нових — актуальна версія.</p>
+            <summary data-i18n="faq.q3">Чи треба встановлювати Java окремо?</summary>
+            <p data-i18n-html="faq.a3Html">Ні. Voxel сам знаходить сумісну Java або завантажує Temurin JRE у теку лаунчера. Для старих версій Minecraft використовується Java 8, для нових — актуальна версія.</p>
           </details>
           <details class="faq-item">
-            <summary>Куди встановлюються файли гри?</summary>
-            <p>За замовчуванням у <code>%APPDATA%\Voxeler\</code>. Цю теку можна змінити в Налаштуваннях. Кожна інстанція має власні <code>mods/</code>, <code>saves/</code> і <code>config/</code>, а бібліотеки, assets і Java спільні.</p>
+            <summary data-i18n="faq.q4">Куди встановлюються файли гри?</summary>
+            <p data-i18n-html="faq.a4Html">За замовчуванням у <code>%APPDATA%\Voxeler\</code>. Цю теку можна змінити в Налаштуваннях. Кожна інстанція має власні <code>mods/</code>, <code>saves/</code> і <code>config/</code>, а бібліотеки, assets і Java спільні.</p>
           </details>
           <details class="faq-item">
-            <summary>Скільки потрібно завантажити при першому запуску?</summary>
-            <p>Залежить від версії Minecraft, лоадера та збірки. Базові файли гри можуть займати кілька сотень мегабайтів, моди й ресурспаки — окремо. Лаунчер докачує лише те, чого бракує.</p>
+            <summary data-i18n="faq.q5">Скільки потрібно завантажити при першому запуску?</summary>
+            <p data-i18n-html="faq.a5Html">Залежить від версії Minecraft, лоадера та збірки. Базові файли гри можуть займати кілька сотень мегабайтів, моди й ресурспаки — окремо. Лаунчер докачує лише те, чого бракує.</p>
           </details>
           <details class="faq-item">
-            <summary>Як оновлюється лаунчер?</summary>
-            <p>Voxel перевіряє GitHub Releases і пропонує оновлення в один клік. Також можна перевірити вручну в Налаштуваннях. Інстанції, світи та налаштування залишаються на місці.</p>
+            <summary data-i18n="faq.q6">Як оновлюється лаунчер?</summary>
+            <p data-i18n-html="faq.a6Html">Voxel перевіряє GitHub Releases і пропонує оновлення в один клік. Також можна перевірити вручну в Налаштуваннях. Інстанції, світи та налаштування залишаються на місці.</p>
           </details>
           <details class="faq-item">
-            <summary>Windows попереджає про небезпеку. Що робити?</summary>
-            <p>Файли не підписані комерційним сертифікатом, тому SmartScreen може показати попередження. Завантажуй лише з офіційного GitHub-релізу, звіряй SHA-256 і переходь у <strong>Докладніше → Виконати все одно</strong>.</p>
+            <summary data-i18n="faq.q7">Windows попереджає про небезпеку. Що робити?</summary>
+            <p data-i18n-html="faq.a7Html">Файли не підписані комерційним сертифікатом, тому SmartScreen може показати попередження. Завантажуй лише з офіційного GitHub-релізу, звіряй SHA-256 і переходь у <strong>Докладніше → Виконати все одно</strong>.</p>
           </details>
           <details class="faq-item">
-            <summary>Як видалити лаунчер?</summary>
-            <p>Інсталятор видаляється через «Параметри → Програми». Portable — просто видали <code>.exe</code>-файл. Теку з інстанціями <code>%APPDATA%\Voxeler\</code> видаляй окремо, якщо вона більше не потрібна.</p>
+            <summary data-i18n="faq.q8">Як видалити лаунчер?</summary>
+            <p data-i18n-html="faq.a8Html">Інсталятор видаляється через «Параметри → Програми». Portable — просто видали <code>.exe</code>-файл. Теку з інстанціями <code>%APPDATA%\Voxeler\</code> видаляй окремо, якщо вона більше не потрібна.</p>
           </details>
         </div>
       </div>
@@ -566,13 +594,13 @@
         <div class="cta-card" data-reveal>
           <img class="cta-cluster" src="assets/img/voxel-cluster.svg" alt="" aria-hidden="true">
           <div class="cta-copy">
-            <span class="eyebrow">Готовий?</span>
-            <h2 id="cta-title">Твоя наступна збірка вже чекає.</h2>
-            <p>Завантаж Voxel Launcher і збери Minecraft під себе — без ручного налаштування Java та бібліотек.</p>
+            <span class="eyebrow" data-i18n="cta.eyebrow">Готовий?</span>
+            <h2 id="cta-title" data-i18n="cta.title">Твоя наступна збірка вже чекає.</h2>
+            <p data-i18n="cta.subtitle">Завантаж Voxel Launcher і збери Minecraft під себе — без ручного налаштування Java та бібліотек.</p>
           </div>
           <a class="btn btn-primary btn-lg" href="#download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-            Завантажити
+            <span data-i18n="common.download">Завантажити</span>
           </a>
         </div>
       </div>
@@ -582,7 +610,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Voxel Launcher — на початок">
+        <a class="brand" href="#top" aria-label="Voxel Launcher — на початок" data-i18n-aria="common.brandHomeAria">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none">
               <path d="M32 3.5 60.5 19.75 32 36 3.5 19.75Z" fill="#c4b5fd"/>
@@ -592,14 +620,14 @@
           </span>
           <span class="brand-text"><strong>Voxel</strong><span>Launcher</span></span>
         </a>
-        <p>Minecraft, який просто працює.</p>
+        <p data-i18n="footer.tagline">Minecraft, який просто працює.</p>
       </div>
 
-      <nav class="footer-links" aria-label="Навігація у футері">
-        <a href="#features">Можливості</a>
-        <a href="#interface">Інтерфейс</a>
-        <a href="#download">Завантаження</a>
-        <a href="#faq">FAQ</a>
+      <nav class="footer-links" aria-label="Навігація у футері" data-i18n-aria="common.footerNavAria">
+        <a href="#features" data-i18n="nav.features">Можливості</a>
+        <a href="#interface" data-i18n="nav.interface">Інтерфейс</a>
+        <a href="#download" data-i18n="nav.download">Завантаження</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
 
       <div class="footer-social">
@@ -607,15 +635,15 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2.18c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           GitHub
         </a>
-        <span class="social-soon">Discord <em>скоро</em></span>
-        <span class="social-soon">Telegram <em>скоро</em></span>
-        <span class="social-soon">YouTube <em>скоро</em></span>
+        <span class="social-soon">Discord <em data-i18n="footer.soon">скоро</em></span>
+        <span class="social-soon">Telegram <em data-i18n="footer.soon">скоро</em></span>
+        <span class="social-soon">YouTube <em data-i18n="footer.soon">скоро</em></span>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>© <span data-year>2026</span> Voxel Launcher. Зроблено в Україні.</p>
-      <p class="disclaimer">Незалежний проєкт. Не пов’язаний із Mojang Studios чи Microsoft. Minecraft — торгова марка Mojang Studios.</p>
+      <p data-i18n-html="footer.copyrightHtml">© <span data-year>2026</span> Voxel Launcher. Зроблено в Україні.</p>
+      <p class="disclaimer" data-i18n="footer.disclaimer">Незалежний проєкт. Не пов’язаний із Mojang Studios чи Microsoft. Minecraft — торгова марка Mojang Studios.</p>
     </div>
   </footer>
 </body>

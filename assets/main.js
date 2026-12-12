@@ -18,14 +18,25 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  const t = (key, fallback) => {
+    const val = window.VoxelI18n?.t(key);
+    return typeof val === "string" ? val : fallback;
+  };
+
   /* ---------- mobile menu ---------- */
   const menuToggle = $(".menu-toggle");
   const mobileNav = $("#mobile-nav");
 
+  const syncMenuLabel = () => {
+    if (!menuToggle) return;
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-label", isOpen ? t("common.menuClose", "Закрити меню") : t("common.menuOpen", "Відкрити меню"));
+  };
+
   const closeMenu = () => {
     if (!menuToggle || !mobileNav) return;
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Відкрити меню");
+    syncMenuLabel();
     mobileNav.hidden = true;
     document.body.classList.remove("menu-open");
   };
@@ -38,7 +49,7 @@
         return;
       }
       menuToggle.setAttribute("aria-expanded", "true");
-      menuToggle.setAttribute("aria-label", "Закрити меню");
+      syncMenuLabel();
       mobileNav.hidden = false;
       document.body.classList.add("menu-open");
     });
@@ -147,24 +158,10 @@
     if (el) el.textContent = value;
   };
 
-  const initDownloads = async () => {
-    let data = FALLBACK;
+  let latestDownloadData = FALLBACK;
 
-    try {
-      const response = await fetch("downloads.json", { cache: "no-cache" });
-      if (response.ok) {
-        const remote = await response.json();
-        data = {
-          ...FALLBACK,
-          ...remote,
-          installer: { ...FALLBACK.installer, ...(remote.installer || {}) },
-          portable: { ...FALLBACK.portable, ...(remote.portable || {}) }
-        };
-      }
-    } catch {
-      // Локальний файл або офлайн: залишаємо безпечний фолбек.
-    }
-
+  const renderDownloadMeta = () => {
+    const data = latestDownloadData;
     const version = clean(data.version) || FALLBACK.version;
     const releaseUrl = clean(data.releaseUrl) || FALLBACK.releaseUrl;
     const versionLabel = `v${version.replace(/^v/i, "")}`;
@@ -195,9 +192,12 @@
 
       const noteEl = $(`[data-file-note='${key}']`);
       if (noteEl) {
-        setText(noteEl, directUrl
-          ? "Пряме завантаження з GitHub Releases"
-          : "Відкриється сторінка GitHub Releases");
+        setText(
+          noteEl,
+          directUrl
+            ? t("download.noteDirect", "Пряме завантаження з GitHub Releases")
+            : t("download.noteReleases", "Відкриється сторінка GitHub Releases")
+        );
       }
 
       const sha = clean(file.sha256);
@@ -212,10 +212,41 @@
       .map((key) => clean(data[key]?.size))
       .filter(Boolean);
     const sizeNote = $("[data-size-note]");
-    if (sizeNote && sizes.length) {
-      setText(sizeNote, sizes.join(" · "));
+    if (sizeNote) {
+      if (sizes.length) {
+        setText(sizeNote, sizes.join(" · "));
+      } else {
+        setText(sizeNote, t("hero.sizeNoteFallback", "Інсталятор і portable"));
+      }
     }
   };
+
+  const initDownloads = async () => {
+    let data = FALLBACK;
+
+    try {
+      const response = await fetch("downloads.json", { cache: "no-cache" });
+      if (response.ok) {
+        const remote = await response.json();
+        data = {
+          ...FALLBACK,
+          ...remote,
+          installer: { ...FALLBACK.installer, ...(remote.installer || {}) },
+          portable: { ...FALLBACK.portable, ...(remote.portable || {}) }
+        };
+      }
+    } catch {
+      // Локальний файл або офлайн: залишаємо безпечний фолбек.
+    }
+
+    latestDownloadData = data;
+    renderDownloadMeta();
+  };
+
+  document.addEventListener("voxel:langchange", () => {
+    syncMenuLabel();
+    renderDownloadMeta();
+  });
 
   void initDownloads();
 
@@ -247,11 +278,13 @@
       }
 
       button.classList.add("is-copied");
+      const ariaKey = button.getAttribute("data-i18n-aria");
       const previousLabel = button.getAttribute("aria-label");
-      button.setAttribute("aria-label", "Скопійовано");
+      button.setAttribute("aria-label", t("download.copiedLabel", "Скопійовано"));
       window.setTimeout(() => {
         button.classList.remove("is-copied");
-        if (previousLabel) button.setAttribute("aria-label", previousLabel);
+        const restored = ariaKey ? t(ariaKey, previousLabel || "") : previousLabel;
+        if (restored) button.setAttribute("aria-label", restored);
       }, 1600);
     } catch {
       // Буфер обміну недоступний — нічого не ламаємо.
